@@ -1,0 +1,302 @@
+app:
+  description: PDF 파일을 업로드하면 그 내용으로부터 예상 가능한 FAQ 모음을 자동적으로 생성합니다. 생성할 FAQ의 수를 지정할
+    수 있으며 작성 날짜도 자동으로 추가되므로 설명 자료나 문서의 보충 자료로 활용할 수 있습니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: FAQ 자동 생성기
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1758715994302-source-1758718049838-target
+      selected: false
+      source: '1758715994302'
+      sourceHandle: source
+      target: '1758718049838'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1758718049838-source-1758718700216-target
+      selected: false
+      source: '1758718049838'
+      sourceHandle: source
+      target: '1758718700216'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1758718700216-source-1758720168213-target
+      selected: false
+      source: '1758718700216'
+      sourceHandle: source
+      target: '1758720168213'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1758720168213-source-1758720371793-target
+      selected: false
+      source: '1758720168213'
+      sourceHandle: source
+      target: '1758720371793'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 시작
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: PDF 파일
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file
+        - default: '5'
+          hint: ''
+          label: 생성할 FAQ 수
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: faq_count
+      height: 113
+      id: '1758715994302'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_array_file: false
+        selected: false
+        title: Doc 추출기
+        type: document-extractor
+        variable_selector:
+        - '1758715994302'
+        - file
+      height: 91
+      id: '1758718049838'
+      position:
+        x: 381
+        y: 282
+      positionAbsolute:
+        x: 381
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: f4195c5c-0949-4655-88cb-0d52536b7dfb
+          role: system
+          text: '당신은 FAQ 작성의 전문가입니다.
+
+             
+
+            다음의 텍스트를 읽고 예상되는 질문과 답변 쌍을 {{#1758715994302.faq_count#}}개 생성하세요.
+
+             
+
+            ### 제약 조건
+
+            - 질문은 실제 독자가 할 법한 구체적인 내용으로 할 것
+
+            - 답변은 간결하고 명확할 것
+
+            - 텍스트에 쓰여 있는 내용에 근거해 답변할 것
+
+            - 모호한 표현은 피할 것
+
+             
+
+            ### 텍스트
+
+            {{#1758718049838.text#}}
+
+             
+
+            ### 출력 형식
+
+            Q1: [질문1]
+
+            A1: [답변1]
+
+             
+
+            Q2: [질문2]
+
+            A2: [답변2]
+
+            ...'
+        selected: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1758718700216'
+      position:
+        x: 682
+        y: 282
+      positionAbsolute:
+        x: 682
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        template: "{{llm_output}}\r\n\r\n---\r\n※ 이 FAQ는 인공지능이 자동으로 생성한 것입니다."
+        title: 템플릿
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1758718700216'
+          - text
+          value_type: string
+          variable: llm_output
+      height: 51
+      id: '1758720168213'
+      position:
+        x: 983
+        y: 282
+      positionAbsolute:
+        x: 983
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - '1758720168213'
+          - output
+          value_type: string
+          variable: output
+        selected: false
+        title: 출력
+        type: end
+      height: 87
+      id: '1758720371793'
+      position:
+        x: 1284
+        y: 282
+      positionAbsolute:
+        x: 1284
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: 397.1075985406053
+      y: -142.8073604746287
+      zoom: 1
+  rag_pipeline_variables: []

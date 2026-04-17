@@ -1,0 +1,350 @@
+app:
+  description: 텍스트에서 이미지를 생성하는 간단한 대화 앱입니다. OpenAI의 DALL-E 3 이미지 생성 모델을 이용하여 사용자가 입력한 텍스트 설명을 기반으로 높은 품질의 이미지를 자동으로 생성합니다. 구성은 시작 노드, DALL-E 노드, 답변 노드라는 간단한 구성으로 DALL-E 도구를 사용하려면 OpenAI의 API 키가 필요합니다. 이미지의 품질과 크기는 설정에서 조정 가능하며 기업의 로고나 일러스트 등 다양한 용도로 활용할 수 있습니다. 단 API 이용에는 과금이 발생하니 주의하시기 바랍니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 이미지 생성 앱
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai_tool:0.1.1@37404e4c35dadcdabba40e37687aed251e9585075f7fedb57dff2d60505968b8
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1759668876837-source-1759670757311-target
+      source: '1759668876837'
+      sourceHandle: source
+      target: '1759670757311'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1759670757311-source-1759671079727-target
+      source: '1759670757311'
+      sourceHandle: source
+      target: '1759671079727'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 시작
+        type: start
+        variables: []
+      height: 51
+      id: '1759668876837'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Image prompt, you can check the official documentation of DallE
+              3
+            ja_JP: Image prompt, you can check the official documentation of DallE
+              3
+            pt_BR: Image prompt, you can check the official documentation of DallE
+              3
+            zh_Hans: 图像提示词，您可以查看 DallE 3 的官方文档
+          label:
+            en_US: Prompt
+            ja_JP: Prompt
+            pt_BR: Prompt
+            zh_Hans: 提示词
+          llm_description: Image prompt of DallE 3, you should describe the image
+            you want to generate as a list of words as possible as detailed
+          max: null
+          min: null
+          name: prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: square
+          form: form
+          human_description:
+            en_US: selecting the image size
+            ja_JP: selecting the image size
+            pt_BR: selecting the image size
+            zh_Hans: 选择图像大小
+          label:
+            en_US: Image size
+            ja_JP: Image size
+            pt_BR: Image size
+            zh_Hans: 图像大小
+          llm_description: ''
+          max: null
+          min: null
+          name: size
+          options:
+          - icon: ''
+            label:
+              en_US: Squre(1024x1024)
+              ja_JP: Squre(1024x1024)
+              pt_BR: Squre(1024x1024)
+              zh_Hans: 方(1024x1024)
+            value: square
+          - icon: ''
+            label:
+              en_US: Vertical(1024x1792)
+              ja_JP: Vertical(1024x1792)
+              pt_BR: Vertical(1024x1792)
+              zh_Hans: 竖屏(1024x1792)
+            value: vertical
+          - icon: ''
+            label:
+              en_US: Horizontal(1792x1024)
+              ja_JP: Horizontal(1792x1024)
+              pt_BR: Horizontal(1792x1024)
+              zh_Hans: 横屏(1792x1024)
+            value: horizontal
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: selecting the number of images
+            ja_JP: selecting the number of images
+            pt_BR: selecting the number of images
+            zh_Hans: 选择图像数量
+          label:
+            en_US: Number of images
+            ja_JP: Number of images
+            pt_BR: Number of images
+            zh_Hans: 图像数量
+          llm_description: ''
+          max: 1
+          min: 1
+          name: n
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: standard
+          form: form
+          human_description:
+            en_US: selecting the image quality
+            ja_JP: selecting the image quality
+            pt_BR: selecting the image quality
+            zh_Hans: 选择图像质量
+          label:
+            en_US: Image quality
+            ja_JP: Image quality
+            pt_BR: Image quality
+            zh_Hans: 图像质量
+          llm_description: ''
+          max: null
+          min: null
+          name: quality
+          options:
+          - icon: ''
+            label:
+              en_US: Standard
+              ja_JP: Standard
+              pt_BR: Standard
+              zh_Hans: 标准
+            value: standard
+          - icon: ''
+            label:
+              en_US: HD
+              ja_JP: HD
+              pt_BR: HD
+              zh_Hans: 高清
+            value: hd
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: vivid
+          form: form
+          human_description:
+            en_US: selecting the image style
+            ja_JP: selecting the image style
+            pt_BR: selecting the image style
+            zh_Hans: 选择图像风格
+          label:
+            en_US: Image style
+            ja_JP: Image style
+            pt_BR: Image style
+            zh_Hans: 图像风格
+          llm_description: ''
+          max: null
+          min: null
+          name: style
+          options:
+          - icon: ''
+            label:
+              en_US: Vivid
+              ja_JP: Vivid
+              pt_BR: Vivid
+              zh_Hans: 生动
+            value: vivid
+          - icon: ''
+            label:
+              en_US: Natural
+              ja_JP: Natural
+              pt_BR: Natural
+              zh_Hans: 自然
+            value: natural
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          n: ''
+          prompt: ''
+          quality: ''
+          size: ''
+          style: ''
+        provider_id: langgenius/openai_tool/openai
+        provider_name: langgenius/openai_tool/openai
+        provider_type: builtin
+        selected: false
+        title: DALL-E 3
+        tool_configurations:
+          n:
+            type: constant
+            value: 1
+          quality:
+            type: constant
+            value: standard
+          size:
+            type: constant
+            value: square
+          style:
+            type: constant
+            value: vivid
+        tool_description: DALL-E is a text to image tool
+        tool_label: DALL-E 3
+        tool_name: dalle3
+        tool_node_version: '2'
+        tool_parameters:
+          prompt:
+            type: mixed
+            value: '{{#sys.query#}}'
+        type: tool
+      height: 165
+      id: '1759670757311'
+      position:
+        x: 381
+        y: 282
+      positionAbsolute:
+        x: 381
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1759670757311.files#}}'
+        selected: false
+        title: 답변
+        type: answer
+        variables: []
+      height: 101
+      id: '1759671079727'
+      position:
+        x: 682
+        y: 282
+      positionAbsolute:
+        x: 682
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: 621.877583150577
+      y: -64.55760680244407
+      zoom: 1
+  rag_pipeline_variables: []

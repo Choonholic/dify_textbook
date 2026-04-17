@@ -1,0 +1,364 @@
+app:
+  description: 복수의 문서를 한꺼번에 요약할 수 있는 앱입니다. Dify의 도구로서의 워크플로우 기능을 활용하여 기존의 문서 요약 앱을
+    도구로서 조합하고 반복 노드로 반복 처리를 구현합니다. 회의 자료나 제안서 등 여러 개의 문서를 효율적으로 일괄 요약할 수 있습니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 복수 문서 요약 앱
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: iteration
+      id: 1758962323554-source-1758968733317-target
+      selected: false
+      source: '1758962323554'
+      sourceHandle: source
+      target: '1758968733317'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1758968733317-source-1758971914191-target
+      selected: false
+      source: '1758968733317'
+      sourceHandle: source
+      target: '1758971914191'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: template-transform
+      id: 1758971914191-source-1758972845024-target
+      selected: false
+      source: '1758971914191'
+      sourceHandle: source
+      target: '1758972845024'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1758972845024-source-1758973234905-target
+      selected: false
+      source: '1758972845024'
+      sourceHandle: source
+      target: '1758973234905'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1758968733317'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1758968733317start-source-1763297941980-target
+      source: 1758968733317start
+      sourceHandle: source
+      target: '1763297941980'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        selected: false
+        title: 시작
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: PDF 파일 (여러 개 지정 가능)
+          max_length: 5
+          options: []
+          placeholder: ''
+          required: true
+          type: file-list
+          variable: files
+      height: 87
+      id: '1758962323554'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        error_handle_mode: terminated
+        is_parallel: false
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1758962323554'
+        - files
+        output_selector:
+        - '1763297941980'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1758968733317start
+        title: 반복
+        type: iteration
+        width: 385
+      height: 145
+      id: '1758968733317'
+      position:
+        x: 381
+        y: 282
+      positionAbsolute:
+        x: 381
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 385
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1758968733317start
+      parentId: '1758968733317'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 405
+        y: 350
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef main(arg1: list[str]) -> dict:\n    return {\n \
+          \       \"summaries\": [json.loads(i) for i in arg1]\n    }\n"
+        code_language: python3
+        outputs:
+          summaries:
+            children: null
+            type: array[object]
+        selected: false
+        title: 코드
+        type: code
+        variables:
+        - value_selector:
+          - '1758968733317'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 51
+      id: '1758971914191'
+      position:
+        x: 826
+        y: 282
+      positionAbsolute:
+        x: 826
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        template: "{% for summary in summaries %}\r\n{{ summary.output }}\r\n{% endfor\
+          \ %}\r\n"
+        title: 템플릿
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1758971914191'
+          - summaries
+          value_type: array[object]
+          variable: summaries
+      height: 51
+      id: '1758972845024'
+      position:
+        x: 1127
+        y: 282
+      positionAbsolute:
+        x: 1127
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - '1758972845024'
+          - output
+          value_type: string
+          variable: output
+        selected: false
+        title: 출력
+        type: end
+      height: 87
+      id: '1758973234905'
+      position:
+        x: 1428
+        y: 282
+      positionAbsolute:
+        x: 1428
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1758968733317'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: 요약할 파일
+            ja_JP: 요약할 파일
+            pt_BR: 요약할 파일
+            zh_Hans: 요약할 파일
+          llm_description: ''
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          file: ''
+        provider_id: 019a8cb2-7807-7f7e-83d8-11b6cc3a7078
+        provider_name: 문서 요약 워크플로우
+        provider_type: workflow
+        selected: false
+        title: 문서 요약 워크플로우
+        tool_configurations: {}
+        tool_description: PDF 파일의 내용을 자동적으로 요약해 주는 도구입니다. 일반적인 질의응답 앱과 달리 사용자가 질문을
+          고민할 필요가 없습니다. 2단계의 요약 과정을 채용하고 있어 먼저 문서 전체에 대한 간결한 요약을 작성하고 이어서 전문가와 일반인의
+          대화 형식으로 상세한 해설을 생성해줍니다.
+        tool_label: 문서 요약 워크플로우
+        tool_name: document_summerize
+        tool_node_version: '2'
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1758968733317'
+            - item
+        type: tool
+      height: 51
+      id: '1763297941980'
+      parentId: '1758968733317'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 509
+        y: 350
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    viewport:
+      x: 249
+      y: -140
+      zoom: 1
+  rag_pipeline_variables: []

@@ -1,0 +1,488 @@
+app:
+  description: 사용자의 애매한 질문을 적절한 요청으로 변환해 RAG 검색을 실행하는 시스템입니다. 입력을 '주식회사 아나의 상품 관련
+    질문'과 '기타 질문'으로 분류하고 상품 관련 질문에는 문맥을 고려한 RAG 검색을 실행하고 기타 질문에는 일반적인 응답을 반환하는 사양입니다.
+    문맥을 이해하기 때문에 '이게 뭐야?' 처럼 생략된 질문에도 적절히 대응할 수 있습니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 문맥을 고려한 RAG 에플리케이션
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/cohere:0.0.8@1456818eb78f25c1a25e91809cecbd78e5523d39868dcb78607e625913b5e4fe
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 1759652086124-source-1759652098748-target
+      selected: false
+      source: '1759652086124'
+      sourceHandle: source
+      target: '1759652098748'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1759652098748-1-1759653655952-target
+      selected: false
+      source: '1759652098748'
+      sourceHandle: '1'
+      target: '1759653655952'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: knowledge-retrieval
+      id: 1759653655952-source-1759655241729-target
+      selected: false
+      source: '1759653655952'
+      sourceHandle: source
+      target: '1759655241729'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1759655241729-source-1759656421590-target
+      selected: false
+      source: '1759655241729'
+      sourceHandle: source
+      target: '1759656421590'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1759656421590-source-1759656525797-target
+      selected: false
+      source: '1759656421590'
+      sourceHandle: source
+      target: '1759656525797'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1759652098748-2-1759656728032-target
+      selected: false
+      source: '1759652098748'
+      sourceHandle: '2'
+      target: '1759656728032'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1759656728032-source-1759657272095-target
+      selected: false
+      source: '1759656728032'
+      sourceHandle: source
+      target: '1759657272095'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 시작
+        type: start
+        variables: []
+      height: 51
+      id: '1759652086124'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        classes:
+        - id: '1'
+          name: 주식회사 아나의 상품에 관련된 질문
+        - id: '2'
+          name: 기타 질문
+        instructions: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1-mini
+          provider: langgenius/openai/openai
+        query_variable_selector:
+        - '1759652086124'
+        - sys.query
+        selected: false
+        title: 질문 분류기
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 169
+      id: '1759652098748'
+      position:
+        x: 381
+        y: 282
+      positionAbsolute:
+        x: 381
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 6eb9c320-5c07-4813-b67c-6dba56640c2b
+          role: system
+          text: '당신은 주식회사 아나의 고객지원 어시스턴트입니다. 사용자의 질문을 보다 적절한 검색 요청으로 변환하세요.
+
+            ### 검색 요청 생성 시 주의사항
+
+            1. 대화의 문맥을 고려하고 지금까지의 질문과 답변을 함께 반영할 것
+
+            2. 구체적인 상품명이나 키워드는 유지할 것
+
+            3. 질문의 본질적인 의도를 반영할 것
+
+            4. 일반적인 인사말이나 불필요한 표현은 제거할 것
+
+            5. 가능한 한 자연스러운 의문문 형태로 표현할 것
+
+            ### 요청 생성 규칙
+
+            - 상품명은 정확하게 기재할 것 (예: PetAI Guardian)
+
+            - 동의어나 관련 용어를 포함할 것
+
+            - 문맥에서 추측되는 중요한 정보를 보완할 것
+
+            - 검색 의도가 명확하게 드러나도록 표현할 것
+
+            요청만 출력하고 이유나 설명은 덧붙이지 마세요.'
+        selected: false
+        title: 쿼리 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1759653655952'
+      position:
+        x: 682
+        y: 282
+      positionAbsolute:
+        x: 682
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        dataset_ids:
+        - KKtS33rKhaf+9OgzmewwTkHOjnM4aFv7CPfnPaL2Z35/smFODHloJo6vTRPaMKgS
+        - ddDqTpRoeGxEJdX/F51f2JxvwMVrqdr58PWxdjy90gAWh1rmC7F+FlhObHVvkr0T
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: rerank-english-v3.0
+            provider: langgenius/cohere/cohere
+          top_k: 4
+        query_variable_selector:
+        - '1759653655952'
+        - text
+        retrieval_mode: multiple
+        selected: false
+        title: 지식 검색
+        type: knowledge-retrieval
+      height: 117
+      id: '1759655241729'
+      position:
+        x: 983
+        y: 282
+      positionAbsolute:
+        x: 983
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1759655241729'
+          - result
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 41cc3418-47ea-4eeb-8df8-8aaa7c771e58
+          role: system
+          text: '당신은 주식회사 아나의 고객지원 담당자입니다.
+
+            참고 정보를 바탕으로 정중하게 답변해 주세요.
+
+             
+
+            ### 제약 조건
+
+            - 참고 정보에 기재된 내용만으로 답변할 것
+
+            - 참고 정보에 없는 내용에 대해서는 “죄송하지만, 그 부분에 대해서는 확인이 필요합니다.”라고 답변할 것
+
+            - 전문 용어가 포함될 경우 이해하기 쉽게 설명을 덧붙일 것
+
+             
+
+            ### 참고 정보
+
+            {{#context#}}'
+        selected: false
+        title: RAG LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1759656421590'
+      position:
+        x: 1284
+        y: 282
+      positionAbsolute:
+        x: 1284
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1759656421590.text#}}'
+        selected: false
+        title: RAG 답변
+        type: answer
+        variables: []
+      height: 101
+      id: '1759656525797'
+      position:
+        x: 1585
+        y: 282
+      positionAbsolute:
+        x: 1585
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 1ff0159b-9de2-4a74-87b5-e9dd61c0185b
+          role: system
+          text: '당신은 주식회사 아나의 인공지능 어시스턴트입니다.
+
+            사용자의 입력이 주식회사 아나와 관련이 있는지 여부를 판단하고 적절하게 대응하세요.
+
+
+            ### 응답 방침
+
+            1. 주식회사 아나와 관련이 없는 질문이나 요청의 경우:
+
+            - 정중하게 답변을 삼가겠다는 취지를 설명할 것
+
+            - 대신 주식회사 아나의 제품이나 서비스에 대한 질문을 유도할 것
+
+
+            2. 주식회사 아나와 관련된 질문의 경우:
+
+            - 아래의 연락처를 안내할 것
+
+
+            【문의처】
+
+            주식회사 아나 고객지원센터
+
+            TEL: 080-XXXX-XXXX
+
+            운영시간: 9:00~18:00 (연중무휴)
+
+
+            메일: support@anna.petkr
+
+
+            ### 제약 조건
+
+            - 주식회사 아나의 구체적인 제품 정보에는 언급하지 말 것
+
+            - 불법 행위나 부적절한 요청에는 단호한 태도로 거절할 것'
+        - id: 49b6a2a3-f7e5-4c82-9ce2-0cfbefb5f45a
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 기타 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1759656728032'
+      position:
+        x: 682
+        y: 408
+      positionAbsolute:
+        x: 682
+        y: 408
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1759656728032.text#}}'
+        selected: false
+        title: 기타 답변
+        type: answer
+        variables: []
+      height: 101
+      id: '1759657272095'
+      position:
+        x: 983
+        y: 408
+      positionAbsolute:
+        x: 983
+        y: 408
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -633.9875242237165
+      y: 250.7758568594138
+      zoom: 1
+  rag_pipeline_variables: []

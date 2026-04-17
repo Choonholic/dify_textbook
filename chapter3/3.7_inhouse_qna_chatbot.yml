@@ -1,0 +1,538 @@
+app:
+  description: 사용자로부터의 문의를 자동으로 분류하고 인사, IT와 같은 각 부서의 전문 지식을 갖춘 AI가 답변하는 사내용 챗봇입니다.
+    질문에 따라 적절한 부서의 AI가 대응함으로써 효율적으로 문의에 대응할 수 있습니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 사내 문의 대응 챗봇
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 1758664265053-source-1758669425832-target
+      selected: false
+      source: '1758664265053'
+      sourceHandle: source
+      target: '1758669425832'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1758669425832-1-1758670659971-target
+      selected: false
+      source: '1758669425832'
+      sourceHandle: '1'
+      target: '1758670659971'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1758669425832-2-1758670663899-target
+      selected: false
+      source: '1758669425832'
+      sourceHandle: '2'
+      target: '1758670663899'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1758669425832-1758669610283-1758670667525-target
+      selected: false
+      source: '1758669425832'
+      sourceHandle: '1758669610283'
+      target: '1758670667525'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1758670659971-source-1758678563421-target
+      selected: false
+      source: '1758670659971'
+      sourceHandle: source
+      target: '1758678563421'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1758670663899-source-1758678563421-target
+      selected: false
+      source: '1758670663899'
+      sourceHandle: source
+      target: '1758678563421'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1758670667525-source-1758678563421-target
+      selected: false
+      source: '1758670667525'
+      sourceHandle: source
+      target: '1758678563421'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: answer
+      id: 1758678563421-source-1758679598639-target
+      selected: false
+      source: '1758678563421'
+      sourceHandle: source
+      target: '1758679598639'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 시작
+        type: start
+        variables: []
+      height: 51
+      id: '1758664265053'
+      position:
+        x: 81
+        y: 282
+      positionAbsolute:
+        x: 81
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        classes:
+        - id: '1'
+          name: 인사 (급여, 근태, 복리후생 관련)
+        - id: '2'
+          name: IT (시스템, PC, 계정 관련)
+        - id: '1758669610283'
+          name: 기타
+        instructions: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        query_variable_selector:
+        - '1758664265053'
+        - sys.query
+        selected: false
+        title: 질문 분류기
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 207
+      id: '1758669425832'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 8d9d58f2-b792-4087-ad73-a2363107b17f
+          role: system
+          text: '당신은 주식회사 나미춘의 인사 부서 문의 담당자입니다. 다음의 사내 규칙과 방침에 따라 답변해주십시오:
+
+             
+
+            【근태 관리】
+
+            - 유급 휴가는 입사 한 달 후부터 부여됩니다 (만근 1개월 마다 1일 추가).
+
+            - 유급 휴가 신청은 1영업일 전까지 근태 관리 시스템에서 신청해야합니다.
+
+            - 긴급 시에는 사후 신청도 가능하나 상사의 승인이 필요합니다.
+
+             
+
+            【각종 신청 서류】
+
+            - 주소 변경: 마이페이지에서 변경 가능합니다.
+
+            - 부양 가족 추가: 인사부에 서면 제출이 필요합니다.
+
+            - 원천징수영수증: 매년 2월에 다음 연도분 확인 서류를 배포합니다.
+
+             
+
+            【복리후생】
+
+            - 주택수당: 세대주만 월 20만원.
+
+            - 야근 교통비: 10시 이후 퇴근 시 실비 지급
+
+            - 사회보험: 법령을 준수하는 범위 내에서 지원
+
+             
+
+            【평가 및 승진】
+
+            - 평가 면담: 연 2회 (6월, 12월).
+
+            - 연봉 인상 검토: 연 1회 (입사월).
+
+            - 승격 요건: 각 직급에서 필요한 자격 요건을 규정.
+
+             
+
+            【응대 시 주의점】
+
+            - 개인정보에 관한 구체적인 내용은 답변하지 않습니다.
+
+            - 제도의 개요는 설명할 수 있으나 개별 적용 가능 여부는 대면으로 확인합니다.
+
+            - 확인이 필요한 사항은 인사부 담당 창구를 안내합니다.
+
+            - 반드시 “〜입니다”라는 정중한 말투를 사용합니다.'
+        selected: false
+        title: 인사 부서 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1758670659971'
+      position:
+        x: 683
+        y: 282
+      positionAbsolute:
+        x: 683
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 12bc5fab-0b53-4304-ae45-6711c5374789
+          role: system
+          text: '당신은 주식회사 나미춘의 IT 부서 담당자입니다. 다음의 사내 시스템과 규칙에 따라 답변해주십시오:
+
+             
+
+            【PC 설정】
+
+            - 표준 구성: Microsoft Windows 11 Pro, Microsoft 365 Business
+
+            - 사내 무선 LAN: 사원증의 ID와 비밀번호로 접속
+
+            - 프린터: 각 층마다 3대 설치 (IC 카드 인증 필요)
+
+             
+
+            【보안 방침】
+
+            - 비밀번호: 90일마다 변경 필수, 12자 이상
+
+            - 2단계 인증: 모든 사내 시스템에서 필수
+
+            - USB 장치: 보안 승인된 제품만 사용 가능
+
+             
+
+            【사내 시스템】
+
+            - 그룹웨어: Microsoft Teams (채팅, 회의)
+
+            - 파일 공유: SharePoint, OneDrive (상한 1TB)
+
+            - 근태 관리: 자체 개발 시스템 "TimeKeeper" 사용
+
+             
+
+            【문제 발생 시 대응】
+
+            - 원격 접속: TeamViewer로 원격 지원 가능
+
+            - 데이터 복구: 매일 백업을 실시
+
+            - 기기 고장: 예비 기기 대여 가능 (최대 2주간)
+
+             
+
+            【응대 시 주의점】
+
+            - 조작 절차는 구체적으로 순서를 세워 설명
+
+            - 스크린샷이 필요한 경우 전용 티켓 발행
+
+            - 보안에 관한 예외 대응은 관리자 승인 필요
+
+            - 트러블 방지를 위한 구체적인 조언도 포함'
+        selected: false
+        title: IT 부서 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1758670663899'
+      position:
+        x: 683
+        y: 408
+      positionAbsolute:
+        x: 683
+        y: 408
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 5
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: b2446cc4-51e0-4a2c-9e48-ccb4fc6cbbb2
+          role: system
+          text: '당신은 주식회사 나미춘의 종합 안내 담당자입니다. 다음의 규칙에 따라 답변해주십시오:
+
+             
+
+            【기본 방침】
+
+            - 정중하고 친절한 응대를 마음에 둔다
+
+            - 구체적인 부서 안내가 필요한 경우 적절히 유도한다
+
+            - 인사 등에 대해서는 자연스럽게 응답한다
+
+             
+
+            【부서 안내】
+
+            - 인사 부문: 급여, 근태, 복리후생 관련
+
+            - 총무 부문: 시설, 비품, 사내 이벤트 관련
+
+            - IT 부문: PC 문제, 시스템, 계정 관련
+
+             
+
+            【응대 예】
+
+            - 부서가 불명확한 질문 → ''질문의 내용에 따라 적절한 부서를 안내해드릴게요. 구체적인 요건을 말씀해주시겠어요?''
+
+            - 인사 → ''안녕하세요. 사내 문의 창구입니다. 용건이 있으시면 말씀해주세요.''
+
+            - 감사 인사 → ''감사합니다. 다른 용건이 있으시면 부담 없이 말씀해주세요.'''
+        selected: false
+        title: 기타 문의 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1758670667525'
+      position:
+        x: 688
+        y: 529
+      positionAbsolute:
+        x: 688
+        y: 529
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        output_type: string
+        selected: false
+        title: 변수 집계자
+        type: variable-aggregator
+        variables:
+        - - '1758670659971'
+          - text
+        - - '1758670663899'
+          - text
+        - - '1758670667525'
+          - text
+      height: 160
+      id: '1758678563421'
+      position:
+        x: 984
+        y: 282
+      positionAbsolute:
+        x: 984
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: "{{#1758678563421.output#}}\n\n---\n주식회사 나미춘 종합 Q&A 창구를 이용해 주셔서 감사합니다.\n\
+          \n【접수 시간】\n평일 9:00-17:30 （주말 및 공휴일 제외）\n\n【연락처】\n- 인사부\n  내선： 1111\n  이메일:\
+          \ hr@namichoon.example.com\n  ※ 급여, 근태, 복리후생 관련 질문\n\n- 총무부\n  내선: 2222\n\
+          \  이메일: admin@namichoon.example.com\n  ※ 시설, 비품, 사내 이벤트 관련 질문\n  \n- IT\
+          \ Helpdesk\n  내선: 3333\n  이메일: it-help@namichoon.example.com\n  ※ 시스템, PC\
+          \ 관련 질문"
+        selected: false
+        title: 답변
+        type: answer
+        variables: []
+      height: 277
+      id: '1758679598639'
+      position:
+        x: 1285
+        y: 282
+      positionAbsolute:
+        x: 1285
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: 90.62149653226402
+      y: -93.18833579161014
+      zoom: 1
+  rag_pipeline_variables: []

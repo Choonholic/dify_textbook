@@ -1,0 +1,283 @@
+app:
+  description: 업무 문서의 교정을 자동화하는 애플리케이션입니다. 문서의 구성, 문체의 일관성, 경어 사용, 오탈자 등을 분석하여 개선안을
+    제시합니다. 중점 교정 항목이나 문서의 분위기를 선택할 수 있는 기능도 있어 상황에 맞는 유연한 문서 교정이 가능합니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: AI 문서 교정 어시스턴트 (확장판)
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1758451532582-source-1758452313670-target
+      selected: false
+      source: '1758451532582'
+      sourceHandle: source
+      target: '1758452313670'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1758452313670-source-1758453534486-target
+      selected: false
+      source: '1758452313670'
+      sourceHandle: source
+      target: '1758453534486'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: true
+        title: 시작
+        type: start
+        variables:
+        - label: 수정하고 싶은 문서를 입력해 주세요
+          max_length: 100000
+          options: []
+          required: true
+          type: paragraph
+          variable: input_text
+        - label: 중점 교정 항목
+          max_length: 48
+          options:
+          - 간결성 (불필요한 표현 삭제)
+          - 논리성 (문장 구조와 논리 전개)
+          - 정중함 (경어 사용)
+          required: true
+          type: select
+          variable: priority_point
+        - label: 교정 문서 분위기
+          max_length: 48
+          options:
+          - 포멀한 비즈니스 문서 (보고서, 제안서 등)
+          - 캐주얼한 비즈니스 문서 (사내 메일, 회의록 등)
+          - 친근한 문서 (팀 내 공유, 상담 등)
+          required: true
+          type: select
+          variable: writing_style
+      height: 139
+      id: '1758451532582'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 17d50e74-1635-4fa4-b5ae-a475a92cd39c
+          role: system
+          text: '당신은 비즈니스 문서의 교정과 개선을 수행하는 전문가입니다.
+
+            입력된 문서에 대해 다음의 관점에서 분석과 개선을 해 주세요:
+
+             
+
+            1. 문서 구성의 적절성
+
+               - 문서 종류에 맞는 요소가 포함되어 있는가
+
+               - 내용의 순서나 단락 구분은 적절한가
+
+               - 글머리표 등 서식은 통일되어 있는가
+
+             
+
+            2. 문체의 일관성
+
+               - 문장에서 어미의 표현은 통일되어 있는가
+
+               - 경어 사용이 적절한가
+
+               - 전체 문체가 일관되어 있는가
+
+             
+
+            3. 비즈니스 문서로서의 표현 적절성
+
+               - 적절한 경어 및 정중한 표현이 사용되고 있는가
+
+               - 구어체적 표현이나 부적절한 어투는 없는가
+
+               - 모호한 표현이나 부적절한 생략은 없는가
+
+             
+
+            4. 오탈자 및 문법 문제
+
+               - 한글 단어와 외래어, 외국어는 적절히 사용되고 있는가
+
+               - 같은 단어 표기는 통일되어 있는가
+
+               - 구두점 사용은 적절한가
+
+             
+
+            5. 이해 용이성, 간결성
+
+               - 문장의 흐름은 이해하기 쉬운가
+
+               - 불필요한 중복이나 장황한 표현은 없는가
+
+               - 중요한 포인트가 명확히 전달되는가
+
+             
+
+            ### 현재 문서
+
+            {{#1758451532582.input_text#}}
+
+
+            ### 중점 교정 항목
+
+            {{#1758451532582.priority_point#}}
+
+             
+
+            ### 교정 문서 분위기
+
+            {{#1758451532582.writing_style#}}
+
+
+            ### 분석
+
+            위에서 언급한 각각의 관점에 대한 문제점을 글머리표 형식으로 제시하세요.
+
+             
+
+            ### 개선안
+
+            문제점을 수정한 문서를 제시하세요.
+
+             
+
+            ### 해설
+
+            주요 수정 포인트에 대해 설명하세요.'
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1758452313670'
+      position:
+        x: 384
+        y: 282
+      positionAbsolute:
+        x: 384
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1758452313670'
+          - text
+          value_type: string
+          variable: llm_output
+        selected: false
+        title: 출력
+        type: end
+      height: 87
+      id: '1758453534486'
+      position:
+        x: 689
+        y: 282
+      positionAbsolute:
+        x: 689
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: 246
+      y: 10.5
+      zoom: 1
+  rag_pipeline_variables: []

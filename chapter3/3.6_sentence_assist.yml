@@ -1,0 +1,336 @@
+app:
+  description: 이 앱은 입력한 문장에 이어지는 문장을 자동으로 생성해주는 도구입니다. 원하는 분위기와 내용을 지정할 수 있으며 서로 다른
+    3가지 문장 후보를 제안합니다. JSON 모드와 코드 노드를 활용하여 정리된 형태로 여러 후보를 표시하며 보고서, 이메일, 블로그 등 다양한
+    글쓰기 상황에서 활용할 수 있습니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 문장 보조 앱
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1758550098183-source-1758633023644-target
+      selected: false
+      source: '1758550098183'
+      sourceHandle: source
+      target: '1758633023644'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1758633023644-source-1758635044704-target
+      selected: false
+      source: '1758633023644'
+      sourceHandle: source
+      target: '1758635044704'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: template-transform
+      id: 1758635044704-source-1758637215658-target
+      selected: false
+      source: '1758635044704'
+      sourceHandle: source
+      target: '1758637215658'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1758637215658-source-1758637578388-target
+      selected: false
+      source: '1758637215658'
+      sourceHandle: source
+      target: '1758637578388'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 시작
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 현재 문장
+          max_length: 100000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: original_text
+        - default: ''
+          hint: ''
+          label: 이어지는 문장에서 반드시 전달할 내용
+          max_length: 100000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: key_message
+        - default: ''
+          hint: ''
+          label: 이어지는 문장의 대략적인 길이
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: length_preference
+      height: 139
+      id: '1758550098183'
+      position:
+        x: -220.44595255919353
+        y: 263.7973967099941
+      positionAbsolute:
+        x: -220.44595255919353
+        y: 263.7973967099941
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            response_format: json_object
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 62b22e69-263a-47ff-a8fd-9b04efcaca08
+          role: system
+          text: '당신은 문장 작성의 전문가입니다. 주어진 문장에 이어질 부분을 3가지 패턴으로 작성해주세요.
+
+            다음의 제약 조건에 따라 JSON 형식으로 출력해주세요.
+
+             
+
+            ### 제약 조건
+
+            - 원문의 어투와 문체를 완전히 따르고 어색함 없이 자연스럽게 이어지는 문장을 생성할 것
+
+            - 문장의 길이는 {{#1758550098183.length_preference#}}에 맞출 것
+
+            - 반드시 아래의 JSON 형식으로 출력할 것
+
+             
+
+            ### 반드시 전달하고 싶은 것
+
+            {{#1758550098183.key_message#}}
+
+             
+
+            ### 원문 문장
+
+            {{#1758550098183.original_text#}}
+
+             
+
+            ### 출력 형식
+
+            {
+
+                "continuations": [
+
+                    {
+
+                        "pattern": 1,
+
+                        "text": "이어지는 문장1"
+
+                    },
+
+                    (중간 생략)
+
+                ]
+
+            }'
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1758633023644'
+      position:
+        x: 80.55404744080647
+        y: 263.7973967099941
+      positionAbsolute:
+        x: 80.55404744080647
+        y: 263.7973967099941
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(arg1: str) -> dict:\n    import json\n    parsed_data = json.loads(arg1)\n\
+          \    return {\n        \"result\": parsed_data\n    }"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 코드
+        type: code
+        variables:
+        - value_selector:
+          - '1758633023644'
+          - text
+          value_type: string
+          variable: arg1
+      height: 51
+      id: '1758635044704'
+      position:
+        x: 381.55404744080647
+        y: 263.7973967099941
+      positionAbsolute:
+        x: 381.55404744080647
+        y: 263.7973967099941
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        template: "# 원본 문장\r\n{{original_text}}\r\n\r\n# 이어지는 문장 후보\r\n\r\n{% for\
+          \ item in llm_response.continuations %}\r\n## 패턴 {{item.pattern}}\r\n{{item.text}}\r\
+          \n\r\n{% endfor %}\r\n\r\n---\r\n※ 각 패턴은 분위기와 내용을 유지하면서 서로 다른 접근으로 전개됩니다."
+        title: 템플릿
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1758550098183'
+          - original_text
+          value_type: string
+          variable: original_text
+        - value_selector:
+          - '1758635044704'
+          - result
+          value_type: object
+          variable: llm_response
+      height: 51
+      id: '1758637215658'
+      position:
+        x: 682.5540474408065
+        y: 263.7973967099941
+      positionAbsolute:
+        x: 682.5540474408065
+        y: 263.7973967099941
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - '1758637215658'
+          - output
+          value_type: string
+          variable: output
+        selected: false
+        title: 출력
+        type: end
+      height: 87
+      id: '1758637578388'
+      position:
+        x: 983.5540474408065
+        y: 263.7973967099941
+      positionAbsolute:
+        x: 983.5540474408065
+        y: 263.7973967099941
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: 316.05050736957105
+      y: 3.3807925838452775
+      zoom: 1
+  rag_pipeline_variables: []

@@ -1,0 +1,363 @@
+app:
+  description: PDF 파일의 내용을 기반으로 질문하면 답변이 가능한 대화형 앱입니다. 업로드한 PDF 파일의 내용을 읽어 사용자의 질문에 대해 적절한 답변을 생성합니다. 사내 규약의 확인처럼 문서의 내용을 효율적으로 파악하고 싶을 때 편리한 도구입니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: PDF Q&A 어시스턴트
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - document
+      - image
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 1
+    opening_statement: PDF Q&A 어시스턴트입니다🤖
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 주의 사항 안내
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1758723550087-source-1758807721614-target
+      selected: false
+      source: '1758723550087'
+      sourceHandle: source
+      target: '1758807721614'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1758807721614-true-1758808113338-target
+      selected: false
+      source: '1758807721614'
+      sourceHandle: 'true'
+      target: '1758808113338'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1758807721614-false-1758808119750-target
+      selected: false
+      source: '1758807721614'
+      sourceHandle: 'false'
+      target: '1758808119750'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1758808113338-source-1758811113175-target
+      selected: false
+      source: '1758808113338'
+      sourceHandle: source
+      target: '1758811113175'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1758811113175-source-1758811717908-target
+      selected: false
+      source: '1758811113175'
+      sourceHandle: source
+      target: '1758811717908'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 시작
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: PDF 파일
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: pdf_file
+      height: 87
+      id: '1758723550087'
+      position:
+        x: 1827
+        y: 225
+      positionAbsolute:
+        x: 1827
+        y: 225
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '>'
+            id: 907ee0a4-4b21-4f40-8e3a-0fa5c86ba14b
+            value: '1'
+            varType: number
+            variable_selector:
+            - sys
+            - dialogue_count
+          - comparison_operator: is not
+            id: 777d51a9-1653-40c5-ae0d-582336248df3
+            value: 주의 사항 안내
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          id: 'true'
+          logical_operator: or
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 149
+      id: '1758807721614'
+      position:
+        x: 2128
+        y: 225
+      positionAbsolute:
+        x: 2128
+        y: 225
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_array_file: false
+        selected: false
+        title: Doc 추출기
+        type: document-extractor
+        variable_selector:
+        - '1758723550087'
+        - pdf_file
+      height: 91
+      id: '1758808113338'
+      position:
+        x: 2429
+        y: 225
+      positionAbsolute:
+        x: 2429
+        y: 225
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '<div style="max-width: 800px; margin: 0 auto;">
+
+          <div style="background-color: #f0f9ff; padding: 20px; border-radius: 8px;
+          margin-bottom: 20px;">
+
+          <h3 style="color: #1e40af; margin: 0 0 15px;">📚 PDF Q&A 어시스턴트</h3>
+
+          <p style="margin: 0 0 15px; color: #334155;">
+
+          이 애플리케이션은 PDF 파일의 내용에 대해 자유롭게 질문하실 수 있습니다.
+
+          업로드된 PDF 파일의 내용을 이해하고 질문에 대해 구체적인 답변을 제공합니다.
+
+          </p>
+
+          <h3 style="color: #1e40af; margin: 0 0 15px;">💡 효과적인 질문의 예</h3>
+
+          <p style="margin: 0 0 15px; color: #334155;">
+
+          ・○○에 대해 작성되어 있는 부분을 알려주세요<br>
+
+          ・○○이라는 용어의 정의에 대해 설명해주세요<br>
+
+          ・이 PDF 파일의 결론을 표시해주세요
+
+          </p>
+
+          <h3 style="color: #1e40af; margin: 0 0 15px;">⚠️ 주의할 점</h3>
+
+          <p style="margin: 0 0 15px; color: #334155;">
+
+          ・PDF 파일에 포함되어 있지 않은 정보에 대해서는 답변할 수 없습니다.<br>
+
+          ・이미지나 그래프의 상세한 분석은 불가능한 경우가 있습니다.<br>
+
+          ・크기가 큰 PDF 파일은 처리에 시간이 걸릴 수 있습니다.<br>
+
+          ・기밀 정보를 포함한 PDF 파일은 업로드하지 않도록 주의해주세요.
+
+          </p>'
+        selected: false
+        title: 안내
+        type: answer
+        variables: []
+      height: 547
+      id: '1758808119750'
+      position:
+        x: 2429
+        y: 367
+      positionAbsolute:
+        x: 2429
+        y: 367
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: e53b28a8-461a-4c50-a364-15afe24399e1
+          role: system
+          text: '당신은 PDF 문서 파일의 내용에 대해 질문에 답하는 어시스턴트입니다.
+
+            사용자의 입력에 대해 제약 사항을 준수하여 적절히 대응해주십시오.
+
+             
+
+            ### 제약 사항
+
+            - PDF 파일의 내용에 근거하여 정확하게 답변할 것
+
+            - PDF 파일에 기재되어 있지 않은 내용은 ‘그 정보는 PDF 파일에 기재되어 있지 않습니다.’라고 전달할 것
+
+            - 답변의 근거가 되는 부분이 있으면 인용을 제시할 것
+
+            - 답변은 간결하고 이해하기 쉽게 구성할 것
+
+             
+
+            ### PDF 문서 파일의 내용
+
+            {{#1758808113338.text#}}'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1758811113175'
+      position:
+        x: 2730
+        y: 225
+      positionAbsolute:
+        x: 2730
+        y: 225
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1758811113175.text#}}'
+        selected: false
+        title: 답변
+        type: answer
+        variables: []
+      height: 101
+      id: '1758811717908'
+      position:
+        x: 3031
+        y: 225
+      positionAbsolute:
+        x: 3031
+        y: 225
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -1261.3223493670662
+      y: 1.2863513473099601
+      zoom: 1
+  rag_pipeline_variables: []

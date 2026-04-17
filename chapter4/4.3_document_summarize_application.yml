@@ -1,0 +1,392 @@
+app:
+  description: PDF 파일의 내용을 자동적으로 요약해 주는 도구입니다. 일반적인 질의응답 앱과 달리 사용자가 질문을 고민할 필요가 없습니다. 2단계의 요약 과정을 채용하고 있어 먼저 문서 전체에 대한 간결한 요약을 작성하고 이어서 전문가와 일반인의 대화 형식으로 상세한 해설을 생성해줍니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 문서 요약 앱
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1758955744719-source-1758956112928-target
+      selected: false
+      source: '1758955744719'
+      sourceHandle: source
+      target: '1758956112928'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1758956112928-source-1758956267343-target
+      selected: false
+      source: '1758956112928'
+      sourceHandle: source
+      target: '1758956267343'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1758956112928-source-1758956274695-target
+      selected: false
+      source: '1758956112928'
+      sourceHandle: source
+      target: '1758956274695'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1758956267343-source-1758957307907-target
+      selected: false
+      source: '1758956267343'
+      sourceHandle: source
+      target: '1758957307907'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1758956274695-source-1758957307907-target
+      selected: false
+      source: '1758956274695'
+      sourceHandle: source
+      target: '1758957307907'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1758957307907-source-1758960078806-target
+      source: '1758957307907'
+      sourceHandle: source
+      target: '1758960078806'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 시작
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: 요약할 파일
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file
+      height: 87
+      id: '1758955744719'
+      position:
+        x: 1810
+        y: 199
+      positionAbsolute:
+        x: 1810
+        y: 199
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_array_file: false
+        selected: false
+        title: Doc 추출기
+        type: document-extractor
+        variable_selector:
+        - '1758955744719'
+        - file
+      height: 91
+      id: '1758956112928'
+      position:
+        x: 2111
+        y: 199
+      positionAbsolute:
+        x: 2111
+        y: 199
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 4de004f1-58b8-4392-a547-71b262ff540c
+          role: system
+          text: '당신은 우수한 문서 요약 스페셜리스트로서 다음의 요건에 맞도록 문서를 요약해주세요.
+
+             
+
+            ### 요건
+
+            - 요약 길이: 1000자 이내
+
+            - 문체: 간결하고 이해하기 쉬운 한국어
+
+            - 형식: 적절한 단락 구분
+
+             
+
+            ### 주의할 점
+
+            - 배경과 경위로부터 결론의 흐름을 유지
+
+            - 중요한 이론이나 검사, 계측 과정을 포함
+
+            - 시계열에 따라 정리
+
+             
+
+            ### 요약할 문서
+
+            {{#1758956112928.text#}}'
+        selected: false
+        title: 전체 요약 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1758956267343'
+      position:
+        x: 2412
+        y: 199
+      positionAbsolute:
+        x: 2412
+        y: 199
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: c08349b4-1a95-488d-87f9-01cbb9430487
+          role: system
+          text: '경험이 풍부한 전문가와 지식 욕구가 왕성한 일반인의 쌍방 역할을 연기해주세요.
+
+             
+
+            ### 대화 설정
+
+            전문가: 해당 문야를 완전히 이해하고 있음
+
+            일반인: 전문이 아니므로 기초 지식이 없음
+
+             
+
+            ### 대화 요건
+
+            1. 전문가의 설명:
+
+            - 전문 용어를 사용할 경우 반드시 일반인이 이해할 수 있도록 설명합니다.
+
+            - 구체적인 에와 주변에서 접할 수 있는 예를 활용합니다.
+
+            - 이해하기 쉽도록 간결하게 설명합니다.
+
+             
+
+            2. 일반인의 질문:
+
+            - 완전히 이해할 때까지 질문을 계속합니다.
+
+            - 전문가의 설명에도 이해할 수 없을 경우에는 추가로 질문합니다.
+
+             
+
+            3. 대화 진행:
+
+            - 처음에는 일반인의 질문으로 시작합니다.
+
+            - 일반인이 완전히 이해할 때까지 대화를 반복합니다.
+
+            - 최소한 10번 이상 대화를 주고 받습니다.
+
+             
+
+            ### 요약할 문서
+
+            {{#1758956112928.text#}}'
+        selected: false
+        title: 대화 요약 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1758956274695'
+      position:
+        x: 2412
+        y: 325
+      positionAbsolute:
+        x: 2412
+        y: 325
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        template: "\\U0001F4C4 파일 이름: {{ file_name }}\r\n───────────────────────────\r\
+          \n\r\n\\U0001F4DD 전체 요약\r\n───────────────────────────\r\n{{ llm_output_all\
+          \ }}\r\n\r\n\\U0001F4AD 대화 요약\r\n───────────────────────────\r\n{{ llm_output_chat\
+          \ }}\r\n\r\n═══════════════════════════"
+        title: 템플릿
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1758955744719'
+          - file
+          - name
+          value_type: file
+          variable: file_name
+        - value_selector:
+          - '1758956267343'
+          - text
+          value_type: string
+          variable: llm_output_all
+        - value_selector:
+          - '1758956274695'
+          - text
+          variable: llm_output_chat
+      height: 51
+      id: '1758957307907'
+      position:
+        x: 2713
+        y: 199
+      positionAbsolute:
+        x: 2713
+        y: 199
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - '1758957307907'
+          - output
+          value_type: string
+          variable: output
+        selected: false
+        title: 출력
+        type: end
+      height: 87
+      id: '1758960078806'
+      position:
+        x: 3014
+        y: 199
+      positionAbsolute:
+        x: 3014
+        y: 199
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -1176
+      y: -71
+      zoom: 1
+  rag_pipeline_variables: []

@@ -1,0 +1,164 @@
+app:
+  description: 영업 보고서 작성을 자동화하는 앱을 설명합니다. 변수 기능을 사용하여 입력 양식을 작성하고 담당자가 필요 사항을 입력하면
+    통일된 형식의 영업 보고서를 자동으로 생성합니다. 입력 내용의 편차를 줄여 효율적인 보고서의 작성을 돕습니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: completion
+  name: 영업 보고서 작성기
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+model_config:
+  agent_mode:
+    enabled: false
+    max_iteration: 10
+    strategy: function_call
+    tools: []
+  annotation_reply:
+    enabled: false
+  chat_prompt_config: {}
+  completion_prompt_config: {}
+  dataset_configs:
+    datasets:
+      datasets: []
+    reranking_enable: false
+    retrieval_model: multiple
+    top_k: 4
+  dataset_query_variable: ''
+  external_data_tools: []
+  file_upload:
+    allowed_file_extensions:
+    - .JPG
+    - .JPEG
+    - .PNG
+    - .GIF
+    - .WEBP
+    - .SVG
+    - .MP4
+    - .MOV
+    - .MPEG
+    - .WEBM
+    allowed_file_types: []
+    allowed_file_upload_methods:
+    - remote_url
+    - local_file
+    enabled: false
+    image:
+      detail: high
+      enabled: false
+      number_limits: 3
+      transfer_methods:
+      - remote_url
+      - local_file
+    number_limits: 3
+  model:
+    completion_params:
+      stop: []
+    mode: chat
+    name: gpt-4
+    provider: langgenius/openai/openai
+  more_like_this:
+    enabled: false
+  opening_statement: null
+  pre_prompt: '당신은 영업 레포트를 작성하는 전문가입니다. 제공된 정보를 바탕으로, 아래의 규칙에 따라 영업 레포트를 작성해 주십시오.
+
+     
+
+    ### 입력 정보
+
+    - 담당자명: {{name}}
+
+    - 보고일자: {{date}}
+
+    - 매출실적: {{result}}
+
+    - 특이사항: {{message}}
+
+     
+
+    ### 보고서 작성 규칙
+
+    1. 서두에 담당자명과 날짜를 표시할 것
+
+    2. 매출 실적은 구체적인 숫자를 포함해 알기 쉽게 설명할 것
+
+    3. 특이 사항을 바탕으로 향후 전망을 포함할 것
+
+    4. 비즈니스 문서로서 적절한 경어와 표현을 사용할 것
+
+    5. 전체 분량은 500~600자 정도로 정리할 것
+
+     
+
+    ### 출력 형식
+
+    제목: 영업 활동 보고（{{date}}）
+
+     
+
+    영업 담당 {{name}}입니다.
+
+    {{date}}의 활동에 대해 보고 드립니다.
+
+     
+
+    【매출 실적】
+
+    {매출 실적의 요약을 기재}
+
+     
+
+    【요약·향후 전망】
+
+    {특이 사항을 바탕으로 한 요약과 향후 전망을 기재}
+
+     
+
+    이와 같이 보고 드립니다.'
+  prompt_type: simple
+  retriever_resource:
+    enabled: true
+  sensitive_word_avoidance:
+    configs: []
+    enabled: false
+    type: ''
+  speech_to_text:
+    enabled: false
+  suggested_questions: []
+  suggested_questions_after_answer:
+    enabled: false
+  text_to_speech:
+    enabled: false
+    language: ''
+    voice: ''
+  user_input_form:
+  - text-input:
+      default: ''
+      label: 이름
+      max_length: 48
+      required: true
+      variable: name
+  - text-input:
+      default: ''
+      label: 날짜
+      max_length: 48
+      required: true
+      variable: date
+  - paragraph:
+      default: ''
+      label: 매출 실적
+      max_length: 500
+      required: true
+      variable: result
+  - paragraph:
+      default: ''
+      label: 특이 사항
+      max_length: 500
+      required: true
+      variable: message
+version: 0.4.0

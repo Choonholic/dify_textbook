@@ -1,0 +1,52 @@
+openapi: 3.0.0
+info:
+  title: Invoice Data Registration API
+  description: API for registering invoice data into Google Sheets using Google Apps Script
+servers:
+  - url: https://script.google.com/macros/s/{deplay_id}/exec
+paths:
+  "":
+    post:
+      operationId: registerInvoice
+      summary: Register Invoice Data
+      description: Registers invoice data into the spreadsheet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvoiceData'
+      responses:
+        '200':
+          description: Request processed (both success and error handled)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+components:
+  schemas:
+    InvoiceData:
+      type: object
+      properties:
+        invoiceNumber:
+          type: string
+          example: "INV-001"
+        clientName:
+          type: string
+          example: "Test Corporation"
+        invoiceAmount:
+          type: string
+          example: "100000"
+        paymentDueDate:
+          type: string
+          example: "2024-12-31"
+    Response:
+      type: object
+      properties:
+        status:
+          type: integer
+          description: 200=Success, 400=Error
+          example: 200
+        message:
+          type: string
+          example: "Successfully added"

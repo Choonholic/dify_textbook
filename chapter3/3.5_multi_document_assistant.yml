@@ -1,0 +1,506 @@
+app:
+  description: 사용자의 목적에 따라 자동으로 처리를 전환할 수 있는 다기능 문서 처리 앱입니다. IF/ELSE 노드에서 문서 교정과 보고서
+    작성의 두 가지 처리를 분기하고 변수 집계자 노드에서 결과를 통합한 뒤 템플릿 노드에서 출력 형식을 정리합니다. 하나의 앱으로 여러 목적에
+    대응할 수 있는 유연한 설계를 갖추고 있습니다.
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 다중 문서 어시스턴트
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1758540054189-source-1758541050062-target
+      selected: false
+      source: '1758540054189'
+      sourceHandle: source
+      target: '1758541050062'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1758541050062-true-1758544459107-target
+      selected: false
+      source: '1758541050062'
+      sourceHandle: 'true'
+      target: '1758544459107'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1758541050062-eeb16b2f-6546-4dc2-9917-a5317791a72d-1758544464198-target
+      selected: false
+      source: '1758541050062'
+      sourceHandle: eeb16b2f-6546-4dc2-9917-a5317791a72d
+      target: '1758544464198'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1758544459107-source-1758544921490-target
+      selected: false
+      source: '1758544459107'
+      sourceHandle: source
+      target: '1758544921490'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1758544464198-source-1758544921490-target
+      selected: false
+      source: '1758544464198'
+      sourceHandle: source
+      target: '1758544921490'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: template-transform
+      id: 1758544921490-source-1758546893763-target
+      selected: false
+      source: '1758544921490'
+      sourceHandle: source
+      target: '1758546893763'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1758546893763-source-1758547622452-target
+      selected: false
+      source: '1758546893763'
+      sourceHandle: source
+      target: '1758547622452'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 시작
+        type: start
+        variables:
+        - label: 교정하려는 문서를 입력해 주세요
+          max_length: 100000
+          options: []
+          required: true
+          type: paragraph
+          variable: input_text
+        - label: 처리 방식을 선택해 주세요
+          max_length: 48
+          options:
+          - 문서를 교정합니다
+          - 보고서를 작성합니다
+          required: true
+          type: select
+          variable: document_type
+      height: 113
+      id: '1758540054189'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 5f75771c-6286-47bd-b6a2-e34f643b9040
+            value: 교정
+            varType: string
+            variable_selector:
+            - '1758540054189'
+            - document_type
+          id: 'true'
+          logical_operator: and
+        - case_id: eeb16b2f-6546-4dc2-9917-a5317791a72d
+          conditions:
+          - comparison_operator: contains
+            id: 75885e65-e7b9-45ca-9db1-262614ba8bc1
+            value: 보고서
+            varType: string
+            variable_selector:
+            - '1758540054189'
+            - document_type
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 171
+      id: '1758541050062'
+      position:
+        x: 384
+        y: 282
+      positionAbsolute:
+        x: 384
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 487c3868-a0c7-4708-b53b-07d20cdf9db3
+          role: system
+          text: '당신은 비즈니스 문서의 교정과 개선을 수행하는 전문가입니다.
+
+            입력된 문서에 대해 다음의 관점에서 분석과 개선을 해 주세요:
+
+             
+
+            1. 문서 구성의 적절성
+
+               - 문서 종류에 맞는 요소가 포함되어 있는가
+
+               - 내용의 순서나 단락 구분은 적절한가
+
+               - 글머리표 등 서식은 통일되어 있는가
+
+             
+
+            2. 문체의 일관성
+
+               - 문장에서 어미의 표현은 통일되어 있는가
+
+               - 경어 사용이 적절한가
+
+               - 전체 문체가 일관되어 있는가
+
+             
+
+            3. 비즈니스 문서로서의 표현 적절성
+
+               - 적절한 경어 및 정중한 표현이 사용되고 있는가
+
+               - 구어체적 표현이나 부적절한 어투는 없는가
+
+               - 모호한 표현이나 부적절한 생략은 없는가
+
+             
+
+            4. 오탈자 및 문법 문제
+
+               - 한글 단어와 외래어, 외국어는 적절히 사용되고 있는가
+
+               - 같은 단어 표기는 통일되어 있는가
+
+               - 구두점 사용은 적절한가
+
+             
+
+            5. 이해 용이성, 간결성
+
+               - 문장의 흐름은 이해하기 쉬운가
+
+               - 불필요한 중복이나 장황한 표현은 없는가
+
+               - 중요한 포인트가 명확히 전달되는가
+
+             
+
+            ### 현재 문서
+
+            {{#1758540054189.input_text#}}
+
+             
+
+            ### 분석
+
+            위에서 언급한 각각의 관점에 대한 문제점을 글머리표 형식으로 제시하세요.
+
+             
+
+            ### 개선안
+
+            문제점을 수정한 문서를 제시하세요.
+
+             
+
+            ### 해설
+
+            주요 수정 포인트에 대해 설명하세요.'
+        selected: false
+        title: 교정용 LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1758544459107'
+      position:
+        x: 688
+        y: 282
+      positionAbsolute:
+        x: 688
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: chatgpt-4o-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: b1209db7-1422-4525-ac03-f516ef065188
+          role: system
+          text: '당신은 보고서 작성 전문가입니다. 다음의 특징을 가진 보고서를 작성해 주십시오:
+
+             
+
+            - 간결한 요약을 서두에 배치
+
+            - 목적, 방법, 결과, 고찰의 명확한 구분
+
+            - 데이터와 사실에 근거한 객관적인 기술
+
+            - 구체적인 수치와 입증 자료 활용
+
+            - 간결하고 명료한 문장 표현
+
+            - 다음 행동이나 제언 명시
+
+             
+
+            ### 보고서 형식
+
+            1. 전체 요약
+
+            2. 배경과 목적
+
+            3. 내용 상세
+
+            4. 결론과 제언
+
+             
+
+            ### 원문 문장
+
+            {{#1758540054189.input_text#}}'
+        selected: false
+        title: 보고서용 LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1758544464198'
+      position:
+        x: 688
+        y: 410
+      positionAbsolute:
+        x: 688
+        y: 410
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        advanced_settings:
+          group_enabled: false
+          groups:
+          - groupId: f55213a9-f55b-4514-95e6-f27ebe2591c4
+            group_name: Group1
+            output_type: string
+            variables:
+            - - '1758544464198'
+              - text
+            - - '1758544459107'
+              - text
+        desc: ''
+        output_type: string
+        selected: false
+        title: 변수 집계자
+        type: variable-aggregator
+        variables:
+        - - '1758544464198'
+          - text
+        - - '1758544459107'
+          - text
+      height: 134
+      id: '1758544921490'
+      position:
+        x: 992
+        y: 282
+      positionAbsolute:
+        x: 992
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        desc: ''
+        selected: false
+        template: "{% if document_type == \"문서를 교정합니다\" %}\r\n# 문서 교정 결과\r\n\r\n##\
+          \ 원본 문서\r\n{{ content }}\r\n\r\n## 교정 결과\r\n{{llm_output}}\r\n\r\n---\r\n\
+          ※ 위의 교정 결과는 인공지능에 의한 제안입니다.\r\n문맥이나 의도에 따라 적절하게 판단해 주세요.\r\n\r\n{% else\
+          \ %}\r\n# 보고서 작성 결과\r\n{{llm_output}}\r\n\r\n---\r\n※ 이 보고서는 인공지능에 의해 자동으로\
+          \ 생성되었습니다.\r\n내용의 확인 및 필요에 따른 편집이 필요할 수 있습니다.\r\n{% endif %}"
+        title: 템플릿
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1758544921490'
+          - output
+          value_type: string
+          variable: llm_output
+        - value_selector:
+          - '1758540054189'
+          - input_text
+          value_type: string
+          variable: content
+        - value_selector:
+          - '1758540054189'
+          - document_type
+          value_type: string
+          variable: document_type
+      height: 51
+      id: '1758546893763'
+      position:
+        x: 1297
+        y: 282
+      positionAbsolute:
+        x: 1297
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1758546893763'
+          - output
+          value_type: string
+          variable: template_output
+        selected: false
+        title: 출력
+        type: end
+      height: 87
+      id: '1758547622452'
+      position:
+        x: 1601
+        y: 282
+      positionAbsolute:
+        x: 1601
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -36.61405985663032
+      y: -183.1897199205422
+      zoom: 1
+  rag_pipeline_variables: []
